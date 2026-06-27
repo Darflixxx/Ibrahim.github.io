@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Für Morgane</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe3ec, #fff8fb);
+    }
+
+    #splash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, #2b0017 0%, #14000b 100%);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #splashText h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      color: #ff5f98;
+    }
+
+    #splashText p {
+      font-size: 24px;
+      color: #ffd6e6;
+      margin: 0;
+    }
+
+    #mainPage {
+      display: none;
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      max-width: 650px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    img {
+      width: 240px;
+      height: 240px;
+      max-width: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: #ff4f8b;
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .field {
+      margin: 18px 0;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    #result {
+      margin-top: 22px;
+      font-size: 18px;
+      color: #c2185b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="splash">
+    <div id="splashText">
+      <h1>Du wurdest gehackt</h1>
+      <p>von Ibrahim 😈</p>
+    </div>
+  </div>
+
+  <div id="mainPage">
+    <div class="card">
+      <img src="wir.jpg" alt="Bild von uns">
+
+      <h1>Morgane, hast du Lust auf ein Date mit mir? ❤️</h1>
+      <p>Ich würde mich sehr freuen, wenn du Ja sagst.</p>
+
+      <div class="buttons">
+        <button onclick="setAnswer('Ja')">Ja</button>
+        <button onclick="setAnswer('Natürlich ja')">Natürlich ja</button>
+      </div>
+
+      <div class="field">
+        <label for="date">Welches Datum passt dir?</label>
+        <input type="date" id="date">
+      </div>
+
+      <div class="field">
+        <label for="food">Was möchtest du essen?</label>
+        <select id="food">
+          <option value="">Bitte auswählen</option>
+          <option>Pizza</option>
+          <option>Sushi</option>
+          <option>Pasta</option>
+          <option>Burger</option>
+          <option>Überraschung</option>
+        </select>
+      </div>
+
+      <button onclick="finish()">Antwort fertig machen</button>
+
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    let answer = "Ja";
+
+    window.onload = function () {
+      setTimeout(function () {
+        document.getElementById("splash").style.display = "none";
+        document.getElementById("mainPage").style.display = "flex";
+      }, 5000);
+    };
+
+    function setAnswer(value) {
+      answer = value;
+      document.getElementById("result").innerText = "Das freut Ibrahim sehr 💖";
+    }
+
+    function finish() {
+      const date = document.getElementById("date").value;
+      const food = document.getElementById("food").value;
+      const result = document.getElementById("result");
+
+      if (!date) {
+        result.innerText = "Morgane, bitte wähle noch ein Datum aus ❤️";
+        return;
+      }
+
+      if (!food) {
+        result.innerText = "Morgane, bitte wähle noch aus, was du essen möchtest ❤️";
+        return;
+      }
+
+      const newWindow = window.open("", "_blank");
+
+      newWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="de">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Danke Morgane</title>
+          <style>
+            body {
+              margin: 0;
+              font-family: Arial, sans-serif;
+              background: linear-gradient(135deg, #ffdce9, #fff4f8);
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              min-height: 100vh;
+              padding: 20px;
+              text-align: center;
+            }
+
+            .box {
+              background: white;
+              padding: 40px;
+              border-radius: 24px;
+              box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+              max-width: 700px;
+            }
+
+            h1 {
+              color: #d63384;
+              margin-bottom: 20px;
+            }
+
+            p {
+              font-size: 22px;
+              color: #444;
+              line-height: 1.7;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="box">
+            <h1>Danke Morgane 💖</h1>
+            <p>Vielen Dank, ich freue mich aufs Date.<br><br>Und das Beste kommt zum Schluss:<br>Schliesse deine Augen ❤️</p>
+          </div>
+        </body>
+        </html>
+      `);
+
+      newWindow.document.close();
+    }
+  </script>
+</body>
+</html>
